@@ -1,0 +1,6 @@
+{
+  "appId": "com.needforsoftwares.needai",
+  "appName": "Need AI",
+  "webDir": "www",
+  "android": { "backgroundColor": "#000000" }
+}
