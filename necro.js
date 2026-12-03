@@ -25,9 +25,15 @@
     top.append(av, meta, mk('span', 'ng-ribbon', '⚰ Deleted'));
     const body = mk('p', 'ng-text', s.text);
     const foot = mk('div', 'ng-foot'); foot.append(mk('span', 'ng-tag', s.tag));
-    const bs = [['🕯 Light a candle', () => { A.toast('🕯 Candle lit. They will never know.'); }], ['🗝 Keep as artifact', () => { A.toast('Saved to your DMG artifacts (demo)'); }]];
-    bs.forEach(([l, f]) => { const b = mk('button', 'ng-btn', l); b.type = 'button'; b.addEventListener('click', f); foot.append(b); });
-    el.append(top, body, foot, mk('small', 'ng-fine', 'Fictional sample. Real deleted posts will show only with the owner’s consent.'));
+    const bs = [['🗝 Keep as artifact', '', () => { A.toast('Saved to your DMG artifacts (demo)'); }], ['📢 Reshare publicly', 'pub', () => { if (window.NeedShare) window.NeedShare.publishDeleted(s, who); }]];
+    bs.forEach(([l, c, f]) => { const b = mk('button', 'ng-btn ' + c, l); b.type = 'button'; b.addEventListener('click', f); foot.append(b); });
+    const P = { like: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/>', bolt: '<path d="M13 3 5 13h6l-1 8 8-10h-6z"/>', com: '<path d="M4 5h16v11H9l-5 4z"/>', rs: '<path d="M4 9V7h13l-3-3m6 11v2H7l3 3"/>', send: '<path d="M21 3 3 11l7 2 2 7z"/>', save: '<path d="M6 3h12v18l-6-4-6 4z"/>' };
+    const icons = mk('div', 'ng-icons');
+    [['like', 'Like', () => A.toast('Liked')], ['bolt', 'Boost', () => A.toast('Boosted')], ['com', 'Comment', () => A.toast('Comments open on shared posts')], ['rs', 'Reshare', () => { if (window.NeedShare) window.NeedShare.publishDeleted(s, who); }], ['send', 'Send', () => A.toast('Link copied')], ['save', 'Save', () => A.toast('Saved')]].forEach(([k, l, f]) => {
+      const b = mk('button', 'ng-ic' + (k === 'save' ? ' save' : '')); b.type = 'button'; b.setAttribute('aria-label', l); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + P[k] + '</svg>';
+      b.addEventListener('click', () => { if (k === 'like' || k === 'save' || k === 'bolt') b.classList.toggle('on'); f(); }); icons.append(b);
+    });
+    el.append(top, body, icons, foot, mk('small', 'ng-fine', 'Fictional sample. Real deleted posts must only be made public with the owner’s consent.'));
     return el;
   }
   function paintBanner() {
@@ -55,8 +61,6 @@
     if (n < SAMPLES.length) { const end = feed.querySelector('#feed-end'); for (; n < SAMPLES.length; n++) end ? end.before(ghost(SAMPLES[n], n)) : feed.append(ghost(SAMPLES[n], n)); }
   }
   function theme() {
-    if (isNecro()) { if (prevTheme === null) prevTheme = root.dataset.theme || 'light'; root.dataset.theme = 'dark'; }
-    else if (prevTheme !== null) { root.dataset.theme = prevTheme; prevTheme = null; }
   }
   const go = () => { theme(); layout(); };
   const later = () => { clearTimeout(tm); tm = setTimeout(go, 120); };

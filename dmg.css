@@ -164,8 +164,8 @@ html[data-theme="dark"] .Post .act-dislike.disliked, html[data-theme="dark"] .Po
 /* ===== v6: bigger icons, Goldlike in post header, per-power experience ===== */
 html{ --pw:#9e9aa5 }
 html[data-power="Incrementor"]{ --pw:#f5a300 }
-html[data-power="Decrementor"]{ --pw:#8e24aa }
-html[data-power="Necromancer"]{ --pw:#00a38c }
+html[data-power="Decrementor"]{ --pw:#00a38c }
+html[data-power="Necromancer"]{ --pw:#8e24aa }
 html[data-power="Mortal"]{ --pw:#9e9aa5 }
 .Post .icon .act::before{ width:1.75rem; height:1.75rem }
 .Post .icon .act .count{ font-size:1rem; font-weight:700 }
@@ -180,13 +180,13 @@ html[data-theme="dark"] .Post .post_top .pw-gold-top{ background:#3a2f0b; color:
 .Post .post_top .pw-gold-top .pw-float{ left:50%; top:-.6rem }
 .Post .post_more svg{ width:1.5rem; height:1.5rem }
 /* Necromancer peek badge */
-.pw-peek{ display:none; flex:none; border:1.5px solid #00a38c; background:rgba(0,163,140,.12); color:#00796b; border-radius:999px; font:inherit; font-size:.9rem; font-weight:800; padding:.28rem .6rem; margin-right:.3rem; cursor:pointer }
+.pw-peek{ display:none; flex:none; border:1.5px solid #8e24aa; background:rgba(142,36,170,.12); color:#6a1b86; border-radius:999px; font:inherit; font-size:.9rem; font-weight:800; padding:.28rem .6rem; margin-right:.3rem; cursor:pointer }
 html[data-power="Necromancer"] .pw-peek:not([hidden]){ display:inline-flex }
 /* per-power accents */
 html[data-power] .pw-chip{ border-color:var(--pw); box-shadow:0 0 0 1px var(--pw) inset }
 html[data-power="Incrementor"] .Post .act-like.on, html[data-power="Incrementor"] .Post .act-like[aria-pressed="true"]{ filter:drop-shadow(0 0 5px rgba(245,163,0,.8)) }
 html[data-power="Decrementor"] .Post .act-steal, html[data-power="Decrementor"] .Post .act-give{ background:rgba(142,36,170,.1); border-radius:.7rem }
-html[data-power="Necromancer"] .Post{ box-shadow:inset 3px 0 0 rgba(0,163,140,.55) }
+html[data-power="Necromancer"] .Post{ box-shadow:inset 3px 0 0 rgba(142,36,170,.55) }
 html[data-power="Incrementor"] .Post{ box-shadow:inset 3px 0 0 rgba(245,163,0,.55) }
 html[data-power="Decrementor"] .Post{ box-shadow:inset 3px 0 0 rgba(142,36,170,.5) }
 /* strap + offer cards */
@@ -212,7 +212,7 @@ html[data-theme="dark"] .pw-offer{ background:#3a2f0b; color:#ffe9a3 }
 .pg-body{ padding-bottom:2rem }
 .pg-hero{ text-align:center; padding:1.2rem 1rem; border-radius:1.2rem; background:rgba(158,154,165,.15); margin-bottom:.8rem }
 .pg-hero.gold{ background:linear-gradient(120deg,#fff4c6,#ffe08a); color:#5a4100 }
-.pg-hero.p-incrementor{ background:rgba(245,163,0,.16) } .pg-hero.p-decrementor{ background:rgba(142,36,170,.14) } .pg-hero.p-necromancer{ background:rgba(0,163,140,.15) } .pg-hero.p-dmg{ background:rgba(20,16,26,.12) }
+.pg-hero.p-incrementor{ background:rgba(245,163,0,.16) } .pg-hero.p-decrementor{ background:rgba(0,163,140,.15) } .pg-hero.p-necromancer{ background:rgba(142,36,170,.14) } .pg-hero.p-dmg{ background:rgba(20,16,26,.12) }
 .pg-hero-ico{ font-size:2.8rem; line-height:1 } .pg-hero h3{ margin:.4rem 0 .2rem; font-size:1.4rem } .pg-hero p{ margin:0; font-size:.9rem; opacity:.85 }
 .pg-stats{ display:flex; gap:.5rem; margin:.6rem 0 }
 .pg-stat{ flex:1; display:flex; flex-direction:column; align-items:center; padding:.6rem .3rem; border-radius:.9rem; background:rgba(158,154,165,.15) }

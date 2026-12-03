@@ -202,3 +202,10 @@ mature.css now restyles the Helectric screens (Grid, Guilds, APE Lab, Gamicize p
 
 ## v30
 - powerfeed.js: Incrementor 'Amplify' and Decrementor 'Siphon' feeds (theme colour, tab name, banner with stats, filter to posts you boosted / stole from).
+
+## v31
+- powershare.js: DMG locked for non-Necromancers (lock sheet, chip shows lock). 'Share what you just did?' prompt after Incrementor boost / Decrementor dislike. Necromancers can reshare deleted posts publicly (normal posts with full icons, visible to every power, persisted in need.sharedDead).
+- Colours swapped: Decrementor green, Necromancer purple. The Deep now follows light/dark theme.
+
+## v32
+- Bottom nav is now fixed to the screen bottom, uses dvh and safe-area insets so mobile Chrome's address bar can't push it off (Vercel issue). Added viewport-fit=cover.

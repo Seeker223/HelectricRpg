@@ -1,7 +1,7 @@
 /* ===== Mature theme layer: quiet neutrals, hairlines, flat surfaces, one deep accent ===== */
 html{ --ac:#9b1b3f; --ink:#111214; --mut:#6b6e75; --line:#e3e1dc; --card:#ffffff; --bg:#f4f3f0; --gold:#8a6a14; --goldbg:#f7f1e1 }
 html[data-theme="dark"]{ --ink:#ececee; --mut:#9a9ca3; --line:#2a2b30; --card:#16171a; --bg:#0d0d0f; --gold:#d6b25a; --goldbg:#221d10 }
-html[data-power="Incrementor"]{ --pw:#a87a10 } html[data-power="Decrementor"]{ --pw:#6b3f8f } html[data-power="Necromancer"]{ --pw:#1f7a6d } html[data-power="Mortal"]{ --pw:#8a8d94 }
+html[data-power="Incrementor"]{ --pw:#a87a10 } html[data-power="Decrementor"]{ --pw:#1f7a6d } html[data-power="Necromancer"]{ --pw:#6b3f8f } html[data-power="Mortal"]{ --pw:#8a8d94 }
 html,body,button,input,textarea,select{ font-family:Inter,"SF Pro Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif; letter-spacing:-.005em }
 body, .feed{ background:var(--bg)!important }
 html[data-theme="dark"] body, html[data-theme="dark"] .feed, html[data-theme="dark"] .top, html[data-theme="dark"] .right{ background:var(--bg)!important }
@@ -249,31 +249,42 @@ html[data-power] .pw-chip{ border-color:var(--pw)!important; box-shadow:none!imp
 .status-viewer.reels .sv-act-reshare .sv-ico{ font-weight:700 }
 html[data-theme="dark"] .nav img[src*="bell"]{ filter: invert(1) hue-rotate(180deg) }
 
-/* ===== Necromancer: The Deep ===== */
-html.necro-on{ --ac:#19c3a6; --pw:#19c3a6; --bg:#080c0f; --card:#0f1519; --line:#1d2a2f; --mut:#86a29b }
-html.necro-on body,html.necro-on .feed{ background:#080c0f!important }
-.necro-banner{ display:flex; flex-direction:column; gap:.55rem; margin:.6rem .8rem; padding:.75rem .85rem; border:1px solid #1d4a42; border-radius:.9rem; background:linear-gradient(135deg,#0d1a18,#0a1114); color:#d6efe9 }
-.nb-text{ display:flex; flex-direction:column; gap:.1rem; font-size:.82rem; color:#86a29b } .nb-text b{ color:#19c3a6; font-size:.95rem }
+/* ===== Necromancer: The Deep (works in light and dark) ===== */
+html.necro-on{ --ac:#7b3fc4; --pw:#7b3fc4 }
+html.necro-on[data-theme="dark"]{ --ac:#b57cff; --pw:#b57cff }
+.necro-banner{ display:flex; flex-direction:column; gap:.55rem; margin:.6rem .8rem; padding:.75rem .85rem; border:1px solid var(--pw); border-radius:.9rem; background:color-mix(in srgb,var(--pw) 9%,var(--card)); color:var(--ink) }
+.nb-text{ display:flex; flex-direction:column; gap:.1rem; font-size:.82rem; color:var(--mut) } .nb-text b{ color:var(--pw); font-size:.95rem }
 .nb-seg{ display:flex; gap:.4rem }
-.nb-chip{ background:transparent; color:#86a29b; border:1px solid #1d4a42; border-radius:999px; padding:.25rem .8rem; font-size:.8rem; cursor:pointer }
-.nb-chip.on{ background:#19c3a6; color:#06100e; border-color:#19c3a6; font-weight:700 }
-.necro-ghost{ order:0; position:relative; padding:.8rem .9rem!important; background:linear-gradient(180deg,#101a1d,#0b1215)!important; border-top:1px dashed #1d4a42!important; color:#d6efe9 }
+.nb-chip{ background:transparent; color:var(--mut); border:1px solid var(--pw); border-radius:999px; padding:.25rem .8rem; font-size:.8rem; cursor:pointer }
+.nb-chip.on{ background:var(--pw); color:#fff; font-weight:700 }
+.necro-ghost{ position:relative; padding:.8rem .9rem!important; background:color-mix(in srgb,var(--pw) 5%,var(--card))!important; border-top:1px dashed var(--pw)!important; color:var(--ink) }
 .necro-ghost .ng-top{ display:flex; align-items:center; gap:.6rem }
-.necro-ghost .ng-av{ width:2.3rem; height:2.3rem; border-radius:50%; filter:grayscale(.8) brightness(.8) }
-.necro-ghost .ng-meta{ display:flex; flex-direction:column; font-size:.78rem; color:#86a29b; flex:1; min-width:0 } .necro-ghost .ng-meta b{ color:#e8f1ee; font-size:.92rem }
-.necro-ghost .ng-ribbon{ font-size:.72rem; font-weight:700; color:#19c3a6; border:1px solid #19c3a6; border-radius:999px; padding:.15rem .55rem }
-.necro-ghost .ng-text{ margin:.6rem 0 .5rem; font-size:1.02rem; line-height:1.45; color:#e8f1ee; text-shadow:0 0 12px rgba(25,195,166,.25) }
+.necro-ghost .ng-av{ width:2.3rem; height:2.3rem; border-radius:50%; filter:grayscale(.7) }
+.necro-ghost .ng-meta{ display:flex; flex-direction:column; font-size:.78rem; color:var(--mut); flex:1; min-width:0 } .necro-ghost .ng-meta b{ color:var(--ink); font-size:.92rem }
+.necro-ghost .ng-ribbon,.sd-ribbon{ font-size:.72rem; font-weight:700; color:var(--pw); border:1px solid var(--pw); border-radius:999px; padding:.15rem .55rem; white-space:nowrap }
+.necro-ghost .ng-text{ margin:.6rem 0 .4rem; font-size:1.02rem; line-height:1.45; color:var(--ink) }
+.necro-ghost .ng-icons{ display:flex; align-items:center; gap:.2rem; margin:.2rem -.3rem .3rem }
+.necro-ghost .ng-ic{ background:none; border:0; padding:.35rem .4rem; color:var(--ink); cursor:pointer; display:inline-flex }
+.necro-ghost .ng-ic svg{ width:1.6rem; height:1.6rem; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+.necro-ghost .ng-ic.on svg{ fill:var(--pw); stroke:var(--pw) } .necro-ghost .ng-ic.save{ margin-left:auto }
 .necro-ghost .ng-foot{ display:flex; gap:.5rem; flex-wrap:wrap; align-items:center }
-.necro-ghost .ng-tag{ font-size:.72rem; color:#86a29b; margin-right:auto }
-.necro-ghost .ng-btn{ background:transparent; color:#bfe9df; border:1px solid #1d4a42; border-radius:.6rem; padding:.3rem .65rem; font-size:.8rem; cursor:pointer }
-.necro-ghost .ng-fine{ display:block; margin-top:.4rem; color:#5f7873; font-size:.66rem }
-.feed.necro-dead > .Post:not(.necro-ghost){ display:none!important }
+.necro-ghost .ng-tag{ font-size:.72rem; color:var(--mut); margin-right:auto }
+.necro-ghost .ng-btn{ background:transparent; color:var(--ink); border:1px solid var(--pw); border-radius:.6rem; padding:.3rem .65rem; font-size:.8rem; cursor:pointer }
+.necro-ghost .ng-btn.pub{ background:var(--pw); color:#fff; font-weight:600 }
+.necro-ghost .ng-fine{ display:block; margin-top:.4rem; color:var(--mut); font-size:.66rem }
+.feed.necro-dead > .Post:not(.necro-ghost):not(.shared-dead){ display:none!important }
 html:not(.necro-on) .necro-ghost,html:not(.necro-on) .necro-banner{ display:none!important }
 .feed.hub-open .necro-banner{ display:none!important }
+.Post.shared-dead{ box-shadow:inset 3px 0 0 #7b3fc4 }
+.lock-sheet{ text-align:center; padding:1.2rem 1rem 1.6rem; display:flex; flex-direction:column; gap:.6rem; align-items:center }
+.lock-sheet .ls-ico{ font-size:2.6rem } .lock-sheet h3{ margin:0 } .lock-sheet p{ margin:0; color:var(--mut); max-width:22rem }
+.share-snack{ position:fixed; left:50%; transform:translateX(-50%); bottom:5.4rem; z-index:90; display:flex; gap:.7rem; align-items:center; background:var(--ink); color:var(--bg); padding:.55rem .6rem .55rem .95rem; border-radius:999px; font-size:.88rem; box-shadow:0 6px 24px rgba(0,0,0,.25) }
+.share-snack button{ border:0; border-radius:999px; padding:.35rem .8rem; font-weight:700; cursor:pointer; background:var(--bg); color:var(--ink) }
+.share-snack .x{ background:transparent; color:inherit; padding:.35rem .5rem }
 
 /* ===== Incrementor / Decrementor feeds ===== */
 html[data-pf="Incrementor"]{ --ac:#d99a00; --pw:#d99a00 }
-html[data-pf="Decrementor"]{ --ac:#9b4fd0; --pw:#9b4fd0 }
+html[data-pf="Decrementor"]{ --ac:#1f9d82; --pw:#1f9d82 }
 .pf-banner{ display:flex; flex-direction:column; gap:.55rem; margin:.6rem .8rem; padding:.75rem .85rem; border:1px solid var(--pw); border-radius:.9rem; background:color-mix(in srgb,var(--pw) 10%,var(--card)); color:var(--ink) }
 .pf-text{ display:flex; flex-direction:column; gap:.1rem; font-size:.82rem; color:var(--mut) } .pf-text b{ color:var(--pw); font-size:.95rem } .pf-text small{ color:var(--ink); font-weight:600; margin-top:.15rem }
 .pf-seg{ display:flex; gap:.4rem }
@@ -283,3 +294,12 @@ html[data-pf] .feed-tab.active{ box-shadow:inset 0 -2px 0 var(--pw)!important; b
 html[data-pf] .Post.pf-hit{ box-shadow:inset 3px 0 0 var(--pw) }
 .feed.pf-only > .Post:not(.pf-hit){ display:none!important }
 .feed.hub-open .pf-banner{ display:none!important }
+
+/* ===== Mobile browsers (Vercel/Android Chrome): keep the bottom nav on screen ===== */
+html,body{ height:100%; }
+.interface{ height:calc(100dvh - 3.3rem - 17px)!important; max-height:calc(100dvh - 3.3rem - 17px) }
+.nav{ position:fixed!important; left:0; right:0; bottom:0; z-index:70; width:100%!important; height:calc(3.4rem + env(safe-area-inset-bottom))!important; padding-bottom:env(safe-area-inset-bottom); background:var(--card); border-top:1px solid var(--line) }
+.navicons{ height:3.4rem!important; right:0!important; width:100%!important }
+.feed{ padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))!important }
+.nav img[data-nav]{ width:auto!important; height:1.7rem!important; max-width:none }
+.navicons{ padding:0 .5rem }

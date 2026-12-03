@@ -72,7 +72,7 @@
   const menu = (label) => () => { const r = (A.menuExtras || []).find((x) => x.label.indexOf(label) !== -1); if (r) r.fn(); else toast('That is not available yet'); };
   const page = (n) => () => { if (A.openPage) A.openPage(n); else toast('That is not available yet'); };
   const pw = () => (A.pw ? A.pw.current() : 'Mortal');
-  const RING = { Incrementor: '#f5a300', Decrementor: '#8e24aa', Necromancer: '#00a38c', Mortal: '#9e9aa5' };
+  const RING = { Incrementor: '#f5a300', Decrementor: '#00a38c', Necromancer: '#8e24aa', Mortal: '#9e9aa5' };
   const emojiIcon = (t) => {
     const bg = isDark() ? '#000000' : '#ffffff'; const ring = RING[pw()] || '#9e9aa5';
     return 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="' + bg + '" stroke="' + ring + '" stroke-width="6"/><text x="50" y="50" font-size="46" text-anchor="middle" dominant-baseline="central">' + t.emoji + '</text></svg>');
