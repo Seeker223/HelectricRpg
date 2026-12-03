@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem("need.theme"));
+        if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="index.css?v=20">
+  <link rel="stylesheet" href="dmg.css?v=12">
+  <link rel="stylesheet" href="mature.css?v=15">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/pwa/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/pwa/icon-192.png">
+  <title>Need AI · Helectric Hender Prototype</title>
+</head>
+
+<body>
+  <div id="splash" aria-hidden="true"><div class="sp-inner"><img class="sp-logo" src="assets/helectric_hh_logo_only.png" alt=""><p class="sp-tag">Don't just like it. Power it.</p><p class="sp-sub">The first delete-content, DMG, vawulence social network</p><div class="sp-bar"><i></i></div></div></div>
+   <div class="top" id="topRail">
+     <div class="helectric">
+       <img src="assets/helectric_hh_logo_only.png" alt="" />
+     </div>
+     <div class="img-container">
+      <img src="assets/IMG_20261031_193955_252.jpg" alt="" />
+    </div>
+              
+          <div class="img-container">
+      <img src="assets/IMG_20261031_193955_660.jpg" alt="" />
+    </div>
+              <div class="img-container">
+      <img src="assets/IMG_20261031_193955_640.jpg" alt="" />
+    </div>
+              <div class="img-container">
+            <img src="assets/IMG_20261031_193954_928.jpg" alt="" />
+          </div>
+                    <div class="img-container">
+            <img src="assets/IMG_20261031_194004_079.jpg" alt="" />
+          </div>
+                    <div class="img-container">
+            <img src="assets/Screenshot_20261112_101214_Quibbles.jpg" alt="" />
+          </div>
+    </div> 
+    
+  <div class="interface">
+    <div class="feed feed-loading">
+      <article class="Post" data-id="p1" data-author="a-need">
+        <div class="post_meta">
+          <img class="post_avatar" src="assets/NEED_symbol.png" alt="" />
+          <div class="post_who">
+            <span class="post_name">NEED For Softwares</span>
+            <time class="post_time" datetime="2026-11-18T22:40:00+01:00">2026-11-18T22:40:00+01:00</time>
+          </div>
+        </div>
+        <div class="post_head">
+          <h1>This is why we never allow anyone to joke with us</h1>
+          <p class="post_text">Fuel prices, the cost of living and a worsening economy are on everyone's mind right now. We asked the community what the government should prioritise: reducing fuel prices, creating jobs, improving people's welfare, or delivering new leadership. Thousands have already shared their opinion and the conversation keeps growing. Drop your own take in the comments and tell us what you would change first, and why it matters to you and your family. #Nigeria #Economy #Quibbles</p>
+        </div>
+        <div class="Post_pic photo">
+          <img src="assets/Screenshot_20261112_101900_Quibbles.jpg" alt="" />
+        </div>
+        <div class="icon">
+          <button type="button" class="act act-like" aria-pressed="false" aria-label="Like"><img src="assets/icons/1794889108399.jpg" alt="" /><span class="act-label">like</span><span class="count" data-count="like">0</span></button>
+          <button type="button" class="act act-comment" aria-label="Comments"><img src="assets/icons/chat.png" alt="" /><span class="act-label">comment</span><span class="count" data-count="comment">0</span></button>
+          <button type="button" class="act act-share" aria-label="Share"><img src="assets/icons/send.png" alt="" /><span class="act-label">share</span></button>
+        </div>
+      </article>
+      <article class="Post" data-id="p2" data-author="a-ai">
+        <div class="post_meta">
+          <img class="post_avatar" src="assets/NEED_symbol.png" alt="" />
+          <div class="post_who">
+            <span class="post_name">Need AI</span>
+            <time class="post_time" datetime="2026-11-18T19:05:00+01:00">2026-11-18T19:05:00+01:00</time>
+          </div>
+        </div>
+        <div class="post_head">
+          <h1>This is why we never allow anyone to joke with us</h1>
+          <p class="post_text">We built NEED to make software that actually solves the problems people face every day. This week our team shipped faster loading, a cleaner feed and a brand new way to explore profiles. Tap any circle on the top or right edge to meet the people behind the community. We read every suggestion you send, so keep the ideas coming and help shape what we build next. #NEED #ProductUpdate @helectric_hender</p>
+        </div>
+        <div class="Post_pic logo">
+          <img src="assets/need-removebg-preview.png" alt="" />
+        </div>
+        <div class="icon">
+          <button type="button" class="act act-like" aria-pressed="false" aria-label="Like"><img src="assets/icons/1794889108399.jpg" alt="" /><span class="act-label">like</span><span class="count" data-count="like">0</span></button>
+          <button type="button" class="act act-comment" aria-label="Comments"><img src="assets/icons/chat.png" alt="" /><span class="act-label">comment</span><span class="count" data-count="comment">0</span></button>
+          <button type="button" class="act act-share" aria-label="Share"><img src="assets/icons/send.png" alt="" /><span class="act-label">share</span></button>
+        </div>
+      </article>
+      <article class="Post" data-id="p3" data-author="a-helectric">
+        <div class="post_meta">
+          <img class="post_avatar" src="assets/NEED_symbol.png" alt="" />
+          <div class="post_who">
+            <span class="post_name">Helectric Hender</span>
+            <time class="post_time" datetime="2026-11-17T09:30:00+01:00">2026-11-17T09:30:00+01:00</time>
+          </div>
+        </div>
+        <div class="post_head">
+          <h1>This is why we never allow anyone to joke with us</h1>
+          <p class="post_text">Behind every great product is a group of people who refuse to settle for good enough. Helectric Hender started as a small experiment and has grown into a place where makers, learners and curious minds share their work. If you have been thinking about joining in, this is your sign. Say hello in the comments and let us know what you are working on right now. #Makers #Community @needforsoftwares</p>
+        </div>
+        <div class="Post_pic logo">
+          <img src="assets/need-removebg-preview.png" alt="" />
+        </div>
+        <div class="icon">
+          <button type="button" class="act act-like" aria-pressed="false" aria-label="Like"><img src="assets/icons/1794889108399.jpg" alt="" /><span class="act-label">like</span><span class="count" data-count="like">0</span></button>
+          <button type="button" class="act act-comment" aria-label="Comments"><img src="assets/icons/chat.png" alt="" /><span class="act-label">comment</span><span class="count" data-count="comment">0</span></button>
+          <button type="button" class="act act-share" aria-label="Share"><img src="assets/icons/send.png" alt="" /><span class="act-label">share</span></button>
+        </div>
+      </article>
+      <article class="Post" data-id="p4" data-author="a-need">
+        <div class="post_meta">
+          <img class="post_avatar" src="assets/NEED_symbol.png" alt="" />
+          <div class="post_who">
+            <span class="post_name">NEED For Softwares</span>
+            <time class="post_time" datetime="2026-11-15T14:12:00+01:00">2026-11-15T14:12:00+01:00</time>
+          </div>
+        </div>
+        <div class="post_head">
+          <h1>This is why we never allow anyone to joke with us</h1>
+          <p class="post_text">A quick reminder that the community works best when we look out for each other. Be kind, be curious and give credit where it is due. Report anything that looks wrong and we will review it quickly. Thank you to everyone who has been helping new members feel at home, you make this place what it is, and we are grateful for every one of you. #Community #Kindness</p>
+        </div>
+        <div class="Post_pic logo">
+          <img src="assets/need-removebg-preview.png" alt="" />
+        </div>
+        <div class="icon">
+          <button type="button" class="act act-like" aria-pressed="false" aria-label="Like"><img src="assets/icons/1794889108399.jpg" alt="" /><span class="act-label">like</span><span class="count" data-count="like">0</span></button>
+          <button type="button" class="act act-comment" aria-label="Comments"><img src="assets/icons/chat.png" alt="" /><span class="act-label">comment</span><span class="count" data-count="comment">0</span></button>
+          <button type="button" class="act act-share" aria-label="Share"><img src="assets/icons/send.png" alt="" /><span class="act-label">share</span></button>
+        </div>
+      </article>
+      <article class="Post" data-id="p5" data-author="a-ai">
+        <div class="post_meta">
+          <img class="post_avatar" src="assets/NEED_symbol.png" alt="" />
+          <div class="post_who">
+            <span class="post_name">Need AI</span>
+            <time class="post_time" datetime="2026-11-12T08:00:00+01:00">2026-11-12T08:00:00+01:00</time>
+          </div>
+        </div>
+        <div class="post_head">
+          <h1>This is why we never allow anyone to joke with us</h1>
+          <p class="post_text">Big news from the NEED AI team: smarter search is on the way. Soon you will be able to find people, posts and comments in one place, with results that understand what you mean even when you make a typo. We are testing it with a small group first and will share what we learn. Want early access? Tell us in the comments. #AI #Search @needai</p>
+        </div>
+        <div class="Post_pic logo">
+          <img src="assets/need-removebg-preview.png" alt="" />
+        </div>
+        <div class="icon">
+          <button type="button" class="act act-like" aria-pressed="false" aria-label="Like"><img src="assets/icons/1794889108399.jpg" alt="" /><span class="act-label">like</span><span class="count" data-count="like">0</span></button>
+          <button type="button" class="act act-comment" aria-label="Comments"><img src="assets/icons/chat.png" alt="" /><span class="act-label">comment</span><span class="count" data-count="comment">0</span></button>
+          <button type="button" class="act act-share" aria-label="Share"><img src="assets/icons/send.png" alt="" /><span class="act-label">share</span></button>
+        </div>
+      </article>
+      <article class="Post" data-id="p6" data-author="a-helectric">
+        <div class="post_meta">
+          <img class="post_avatar" src="assets/NEED_symbol.png" alt="" />
+          <div class="post_who">
+            <span class="post_name">Helectric Hender</span>
+            <time class="post_time" datetime="2026-10-31T18:45:00+01:00">2026-10-31T18:45:00+01:00</time>
+          </div>
+        </div>
+        <div class="post_head">
+          <h1>This is why we never allow anyone to joke with us</h1>
+          <p class="post_text">Looking back at a busy month, we are proud of what this community has built together. Hundreds of new members joined, thousands of conversations started and many friendships began right here. We have lots more planned for the coming weeks, including improvements to comments, profiles and notifications. Stay tuned, and thank you for being part of the story. #Community #Milestones</p>
+        </div>
+        <div class="Post_pic logo">
+          <img src="assets/need-removebg-preview.png" alt="" />
+        </div>
+        <div class="icon">
+          <button type="button" class="act act-like" aria-pressed="false" aria-label="Like"><img src="assets/icons/1794889108399.jpg" alt="" /><span class="act-label">like</span><span class="count" data-count="like">0</span></button>
+          <button type="button" class="act act-comment" aria-label="Comments"><img src="assets/icons/chat.png" alt="" /><span class="act-label">comment</span><span class="count" data-count="comment">0</span></button>
+          <button type="button" class="act act-share" aria-label="Share"><img src="assets/icons/send.png" alt="" /><span class="act-label">share</span></button>
+        </div>
+      </article>
+    </div>
+  <div class="right" id="rightRail">
+    <div class="img-container">
+<img src="assets/Screenshot_20261112_101900_Quibbles.jpg" alt="" />
+    </div>
+        <div class="img-container">
+<img src="assets/IMG_20261031_193955_252.jpg" alt="" />
+    </div>
+        <div class="img-container">
+      <img src="assets/IMG_20261031_193955_660.jpg" alt="" />
+    </div>
+        <div class="img-container">
+      <img src="assets/IMG_20261031_193955_640.jpg" alt="" />
+    </div>
+        <div class="img-container">
+      <img src="assets/IMG_20261031_193954_928.jpg" alt="" />
+    </div>
+        <div class="img-container">
+      <img src="assets/IMG_20261031_194004_079.jpg" alt="" />
+    </div>
+        <div class="img-container">
+      <img src="assets/Screenshot_20261112_101214_Quibbles.jpg" alt="" />
+    </div>
+        <div class="img-container">
+      <img src="assets/Screenshot_20261112_101900_Quibbles.jpg" alt="" />
+    </div>
+        <div class="img-container">
+      <img src="assets/IMG_20261031_193955_252.jpg" alt="" />
+    </div>
+        <div class="img-container">
+      <img src="assets/IMG_20261031_193955_660.jpg" alt="" />
+    </div>
+        <div class="img-container">
+      <img src="assets/IMG_20261031_193955_640.jpg" alt="" />
+    </div>
+        <div class="img-container">
+      <img src="assets/IMG_20261031_193954_928.jpg" alt="" />
+    </div>
+            <div class="img-container">
+          <img src="assets/IMG_20261031_194004_079.jpg" alt="" />
+        </div>
+                <div class="img-container">
+          <img src="assets/Screenshot_20261112_101214_Quibbles.jpg" alt="" />
+        </div>
+  </div>
+  </div>
+ 
+  <div class="nav">
+    <div class="navicons">
+    <img src="assets/icons/home.png" alt="Home" data-nav="home" role="button" tabindex="0" />
+    <img src="assets/icons/bell-unread.svg" alt="Notifications" data-nav="notifications" role="button" tabindex="0" />
+  <img src="assets/icons/search-interface-symbol.png" alt="Search" data-nav="search" role="button" tabindex="0" />
+<img src="assets/icons/user-avatar-icon.png" alt="My profile" data-nav="profile" role="button" tabindex="0" />
+</div>
+  </div>
+  <script src="offrolling.js?v=20" defer></script>
+  <script src="posts.js?v=20" defer></script>
+  <script src="app.js?v=20" defer></script>
+  <script src="social.js?v=20" defer></script>
+  <script src="messages.js?v=99" defer></script>
+  <script src="account.js?v=20" defer></script>
+  <script src="activity.js?v=20" defer></script>
+  <script src="originals.js?v=20" defer></script>
+  <script src="collections.js?v=20" defer></script>
+  <script src="rooms.js?v=20" defer></script>
+  <script src="today.js?v=20" defer></script>
+  <script src="media.js?v=20" defer></script>
+  <script src="calls.js?v=20" defer></script>
+  <script src="ai.js?v=20" defer></script>
+  <script src="rails.js?v=22" defer></script>
+  <script src="online.js?v=20" defer></script>
+  <script src="systems.js?v=20" defer></script>
+  <script src="community.js?v=20" defer></script>
+  <script src="profilepage.js?v=20" defer></script>
+  <script src="hub.js?v=20" defer></script>
+  <script src="recs.js?v=99" defer></script>
+  <script src="dmg.js?v=7" defer></script>
+  <script src="powers.js?v=8" defer></script>
+  <script src="grid.js?v=1" defer></script>
+  <script src="guild-ape.js?v=1" defer></script>
+  <script src="virtualverse.js?v=2" defer></script>
+  <script src="pages.js?v=3" defer></script>
+  <script src="onboard.js?v=2" defer></script>
+  <script src="day7.js?v=1" defer></script>
+  <script src="ig.js?v=1" defer></script>
+  <script src="reshare.js?v=1" defer></script>
+  <script src="feedchat.js?v=1" defer></script>
+  <script src="create.js?v=1" defer></script>
+  <script src="hubtab.js?v=1" defer></script>
+  <script src="sfx.js?v=1" defer></script>
+  <script src="necro.js?v=2" defer></script>
+  <script src="powerfeed.js?v=1" defer></script>
+  <script src="loading.js?v=20" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=36").catch(() => {}));
+    }
+  </script>
+</body>
+
+</html>
