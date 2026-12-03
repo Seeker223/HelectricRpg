@@ -209,3 +209,6 @@ mature.css now restyles the Helectric screens (Grid, Guilds, APE Lab, Gamicize p
 
 ## v32
 - Bottom nav is now fixed to the screen bottom, uses dvh and safe-area insets so mobile Chrome's address bar can't push it off (Vercel issue). Added viewport-fit=cover.
+
+## v33
+- Favicon set (favicon.ico, 32/48 PNG, apple-touch-icon), page title/description, Open Graph + Twitter link-preview tags with a 1200x630 og-image, manifest renamed Helectric Hender. For link previews to work on chat apps, change the og:image/twitter:image paths in index.html to your full https URL.
