@@ -1,0 +1,21 @@
+.wl{ position:fixed; inset:0; z-index:9800; display:flex; flex-direction:column; align-items:center; padding:max(1.6rem,env(safe-area-inset-top)) 1.4rem max(1.4rem,env(safe-area-inset-bottom)); overflow:hidden; color:#fff; background:radial-gradient(120% 70% at 50% 25%,#3a0f55 0%,#14072a 55%,#07030f 100%); opacity:0; transition:opacity .35s ease; font-family:inherit }
+.wl.in{ opacity:1 } .wl.out{ opacity:0; pointer-events:none }
+.wl-sky{ position:absolute; left:0; right:0; bottom:0; width:100%; height:88%; opacity:1 }
+.wl-haze{ position:absolute; inset:0; background:linear-gradient(180deg,rgba(7,3,15,.1) 0%,rgba(7,3,15,.0) 35%,rgba(7,3,15,.5) 68%,rgba(7,3,15,.92) 100%); pointer-events:none }
+.wl > *:not(.wl-sky):not(.wl-haze){ position:relative; z-index:2 }
+.wl-logo{ width:min(10.5rem,46vw); margin-top:min(6vh,3rem); filter:drop-shadow(0 0 18px rgba(255,61,187,.8)) drop-shadow(0 0 40px rgba(255,61,187,.45)) }
+.wl-brand{ margin-top:.9rem; font-weight:800; letter-spacing:.06em; font-size:1.35rem; text-shadow:0 0 14px rgba(255,255,255,.35) }
+.wl-tag{ margin-top:.35rem; font-size:.66rem; letter-spacing:.16em; opacity:.85 }
+.wl-clip{ width:calc(100% + 2.8rem); overflow:hidden; margin-top:auto }
+.wl-slides{ display:flex; width:100%; transition:transform .45s cubic-bezier(.3,.8,.3,1) }
+.wl-slide{ flex:none; width:100%; text-align:center; display:flex; flex-direction:column; align-items:center; gap:.2rem; padding:0 .4rem }
+.wl-s1{ font-size:.95rem; opacity:.9 }
+.wl-s2{ font-size:clamp(1.9rem,9vw,2.5rem); font-weight:900; letter-spacing:.03em; color:#ff3dbb; text-shadow:0 0 22px rgba(255,61,187,.6) }
+.wl-s3{ font-size:1rem; line-height:1.4; max-width:22rem; margin-top:.2rem }
+.wl-actions{ width:100%; display:flex; flex-direction:column; gap:.7rem; margin-top:1.3rem }
+.wl-btn{ width:100%; padding:.95rem 1rem; border-radius:.7rem; font-size:1.02rem; font-weight:700; cursor:pointer; font-family:inherit }
+.wl-primary{ border:0; color:#fff; background:linear-gradient(180deg,#ff4fc8,#e0289f); box-shadow:0 6px 24px rgba(255,61,187,.45) }
+.wl-ghost{ background:rgba(10,6,22,.7); color:#fff; border:1px solid rgba(255,255,255,.28) }
+.wl-dots{ display:flex; gap:.45rem; margin-top:1.1rem }
+.wl-dot{ width:.42rem; height:.42rem; border-radius:50%; border:0; padding:0; background:rgba(255,255,255,.35); cursor:pointer; transition:all .25s }
+.wl-dot.on{ width:1.1rem; border-radius:999px; background:#ff3dbb }

@@ -317,6 +317,8 @@
       return { type: 'image', src: 'assets/' + statusImgs[(i * 2 + j) % statusImgs.length], caption: statusCaptions[(i + j) % statusCaptions.length], date };
     }).sort((a, b) => new Date(a.date) - new Date(b.date)); // oldest first, like WhatsApp
   });
+  // some people have no active status, so their rail circle opens their profile instead
+  statusOrder.slice().forEach((id, i) => { if (i % 4 === 3) { delete statuses[id]; statusOrder.splice(statusOrder.indexOf(id), 1); } });
   const statusSeen = store.get('statusSeen', {}); // personId -> how many items were viewed
   const statusLikes = store.get('statusLikes', {});
   // my own statuses: stored on this device, expire after 24 hours like WhatsApp
@@ -347,6 +349,7 @@
     const timeEl = h('span', { class: 'sv-time' });
     const closeBtn = h('button', { type: 'button', class: 'sv-close', 'aria-label': 'Close status' }, '×');
     const head = h('div', { class: 'sv-head' }, avatarEl, h('div', { class: 'sv-who' }, nameEl, timeEl), closeBtn);
+    [avatarEl, head.querySelector('.sv-who')].forEach((el) => { el.style.cursor = 'pointer'; el.addEventListener('click', () => { if (isMine) return; const id = order[pi]; close(); setTimeout(() => openProfile(id), 60); }); });
     const media = h('div', { class: 'sv-media' });
     const caption = h('p', { class: 'sv-caption' });
     const stage = h('div', { class: 'sv-stage' }, media, caption);
@@ -358,10 +361,35 @@
     /* Reels-style layout: action rail on the right, creator + caption + audio at the bottom-left */
     const mk = (cls, icon, label) => { const c = h('span', { class: 'sv-count' }); const b = h('button', { type: 'button', class: 'sv-act ' + cls, 'aria-label': label }, h('span', { class: 'sv-ico', text: icon }), c); return { b, c }; };
     const rLike = mk('sv-act-like', '♡', 'Like'), rComment = mk('sv-act-comment', '✉', 'Comment'), rReshare = mk('sv-act-reshare', '⟳', 'Reshare'),
-      rShare = mk('sv-act-share', '➤', 'Share'), rSave = mk('sv-act-save', '⚑', 'Save'), rGold = mk('sv-act-gold', '👍', 'Send Goldlike'), rMore = mk('sv-act-more', '⋯', 'More');
+      rShare = mk('sv-act-share', '➤', 'Share'), rDl = mk('sv-act-dl', '⬇', 'Download'), rSave = mk('sv-act-save', '⚑', 'Save'), rGold = mk('sv-act-gold', '👍', 'Send Goldlike'), rMore = mk('sv-act-more', '⋯', 'More');
     likeBtn.hidden = true;
+    /* Download with a Helectric Hender watermark and the creator's username */
+    const downloadReel = async () => {
+      try {
+        const id = order[pi], it = list()[si], who = person(), W = 1080, H = 1920;
+        const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+        if (it.type === 'image') {
+          const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = it.src; });
+          const k = Math.max(W / im.width, H / im.height); const w = im.width * k, hh = im.height * k; g.drawImage(im, (W - w) / 2, (H - hh) / 2, w, hh);
+        } else {
+          const cs = (it.bg.match(/#[0-9a-f]{3,8}/gi) || ['#222', '#555']); const gr = g.createLinearGradient(0, 0, W, H); cs.forEach((c, n) => gr.addColorStop(n / Math.max(1, cs.length - 1), c)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+          g.fillStyle = '#fff'; g.font = '700 86px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+          const words = it.text.split(' '); const lines = []; let ln = ''; words.forEach((wd) => { const t = ln ? ln + ' ' + wd : wd; if (g.measureText(t).width > W - 200 && ln) { lines.push(ln); ln = wd; } else ln = t; }); lines.push(ln);
+          lines.forEach((l, n) => g.fillText(l, W / 2, H / 2 + (n - (lines.length - 1) / 2) * 110));
+        }
+        const bar = g.createLinearGradient(0, H - 420, 0, H); bar.addColorStop(0, 'rgba(0,0,0,0)'); bar.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = bar; g.fillRect(0, H - 420, W, 420);
+        const logo = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = 'assets/helectric_hh_logo_only.png'; });
+        g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 12;
+        g.fillStyle = '#fff'; g.font = '700 54px system-ui, sans-serif'; g.fillText('@' + who.handle, W - 70, H - 120);
+        g.font = '600 38px system-ui, sans-serif'; g.fillStyle = 'rgba(255,255,255,.9)'; g.fillText('Helectric Hender', W - 70, H - 70);
+        if (logo) { const lw = 190, lh = lw * logo.height / logo.width; g.drawImage(logo, W - 70 - lw, H - 120 - 70 - lh, lw, lh); }
+        const blob = await new Promise((res) => cv.toBlob(res, 'image/png'));
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'helectric-hender-' + who.handle + '-' + new Date().toISOString().slice(0, 10) + '.png';
+        document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Saved with the Helectric Hender watermark');
+      } catch (_) { toast('Could not download this one'); }
+    };
     const audioBtn = h('button', { type: 'button', class: 'sv-sound', 'aria-label': 'Sound' }, '🔊');
-    const rail = h('div', { class: 'sv-rail' }, ...(isMine ? [rMore.b] : [rLike.b, rComment.b, rReshare.b, rGold.b, rShare.b, rSave.b, rMore.b]));
+    const rail = h('div', { class: 'sv-rail' }, ...(isMine ? [rDl.b, rMore.b] : [rLike.b, rComment.b, rReshare.b, rGold.b, rShare.b, rDl.b, rSave.b, rMore.b]));
     const infoAv = h('img', { class: 'avatar sv-info-av', alt: '' }); const infoName = h('b', { class: 'sv-info-name' });
     const followBtn = h('button', { type: 'button', class: 'sv-follow' }, 'Follow');
     const infoCap = h('p', { class: 'sv-info-cap' });
@@ -415,7 +443,7 @@
       { const fol = window.NeedApp.follows || {}; const on = !!fol[order[pi]]; followBtn.textContent = on ? 'Following' : 'Follow'; followBtn.classList.toggle('on', on); }
       { const k = order[pi] + ':' + si; let hsh = 0; for (const ch of k) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
         const lk = 40 + (hsh % 900) + (isLiked() ? 1 : 0); rLike.c.textContent = lk >= 1000 ? (lk / 1000).toFixed(1) + 'K' : lk; rLike.b.classList.toggle('on', isLiked()); rLike.b.firstChild.textContent = isLiked() ? '♥' : '♡';
-        rComment.c.textContent = 3 + (hsh % 60); rReshare.c.textContent = 1 + (hsh % 25); rShare.c.textContent = 'Share'; rGold.c.textContent = 'Gold';
+        rComment.c.textContent = 3 + (hsh % 60); rReshare.c.textContent = 1 + (hsh % 25); rShare.c.textContent = 'Share'; rDl.c.textContent = 'Save file'; rGold.c.textContent = 'Gold';
         const saved = !!store.get('statusSaved', {})[k]; rSave.b.classList.toggle('on', saved); rSave.c.textContent = saved ? 'Saved' : 'Save'; }
       replyInput.placeholder = 'Reply to ' + p.name + '…';
       likeBtn.textContent = isLiked() ? '♥' : '♡';
@@ -513,9 +541,10 @@
     rest(rComment, () => replyInput.focus());
     rest(rReshare, () => { const it = list()[si]; statuses.me.push(Object.assign({}, it, { date: new Date().toISOString(), from: order[pi] })); saveMine(); document.dispatchEvent(new CustomEvent('status:mine')); toast('Reshared to your status'); });
     rest(rGold, () => { toast('Open the post to send a Goldlike'); });
+    rest(rDl, downloadReel);
     rest(rShare, () => { const t = 'Check out ' + person().name + '’s status on Helectric Hender'; if (navigator.share) navigator.share({ title: t }).catch(() => {}); else toast('Link copied'); });
     rest(rSave, () => { const k = order[pi] + ':' + si; const s = store.get('statusSaved', {}); if (s[k]) delete s[k]; else s[k] = true; store.set('statusSaved', s); toast(s[k] ? 'Saved' : 'Removed from saved'); show(); });
-    rest(rMore, () => { setPause('menu', true); window.NeedApp.openActionSheet('Status', [{ label: isMine ? 'Delete status' : 'Mute ' + person().name, fn: () => { if (isMine) delBtn.click(); else toast('Muted'); } }, { label: 'Report', fn: () => toast('Thanks, we will review it') }, { label: 'Cancel', fn: () => {} }]); setTimeout(() => setPause('menu', false), 400); });
+    rest(rMore, () => { setPause('menu', true); window.NeedApp.openActionSheet('Status', [{ label: isMine ? 'Delete status' : 'Mute ' + person().name, fn: () => { if (isMine) delBtn.click(); else toast('Muted'); } }, { label: 'Download with watermark', fn: downloadReel }, { label: 'Report', fn: () => toast('Thanks, we will review it') }, { label: 'Cancel', fn: () => {} }]); setTimeout(() => setPause('menu', false), 400); });
     followBtn.addEventListener('click', (e) => { e.stopPropagation(); const id = order[pi]; const fol = window.NeedApp.follows; if (!fol) return; fol[id] = !fol[id]; store.set('follows', fol); document.dispatchEvent(new CustomEvent('follow:change', { detail: { id } })); show(); });
     followBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
     audioBtn.addEventListener('click', (e) => { e.stopPropagation(); audioBtn.textContent = audioBtn.textContent === '🔊' ? '🔇' : '🔊'; });
@@ -1010,7 +1039,7 @@
   if (/^#[a-z]\w*$/i.test(location.hash)) setTimeout(() => goToPost(location.hash.slice(1)), 300);
 
   /* ---------- rail tiles -> profile ---------- */
-  document.addEventListener('tile:select', (e) => { if (window.NeedApp && window.NeedApp.railMode !== 'people') return; openProfile('t' + e.detail.index); });
+  document.addEventListener('tile:select', (e) => { if (window.NeedApp && window.NeedApp.railMode !== 'people') return; const id = 't' + e.detail.index; if (hasStatus(id)) openStatus(id); else openProfile(id); });
 
   /* ---------- search ---------- */
   const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();

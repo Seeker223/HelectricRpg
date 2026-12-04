@@ -303,3 +303,33 @@ html,body{ height:100%; }
 .feed{ padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))!important }
 .nav img[data-nav]{ width:auto!important; height:1.7rem!important; max-width:none }
 .navicons{ padding:0 .5rem }
+
+/* ===== Deep Feed expansion ===== */
+.necro-banner{ position:relative }
+.nb-info{ position:absolute; top:.7rem; right:.8rem; background:none; border:0; color:var(--pw); font-size:.78rem; font-weight:600; cursor:pointer }
+.nb-count{ color:var(--ink); font-weight:600; margin-top:.15rem }
+.nb-scroll{ overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; padding-bottom:.1rem } .nb-scroll::-webkit-scrollbar{ display:none }
+.nb-chip.small{ font-size:.74rem; padding:.2rem .65rem; white-space:nowrap; flex:none }
+.necro-ghost .ng-consent{ display:inline-block; margin-top:.4rem; font-size:.7rem; font-weight:600; color:var(--mut) }
+.necro-ghost .ng-consent.granted{ color:#1f7a4d } .necro-ghost .ng-consent.declined{ color:#b3261e } .necro-ghost .ng-consent.asked{ color:#a06a00 }
+.necro-ghost .ng-btn:disabled{ opacity:.55; cursor:default }
+.deep-how{ padding:1rem 1.1rem 2rem; display:flex; flex-direction:column; gap:.8rem; color:var(--ink) }
+.deep-how h3{ margin:0 } .deep-how h4{ margin:0 0 .15rem; color:var(--pw) } .deep-how p{ margin:0; line-height:1.45; color:var(--mut) }
+
+/* ===== Rails: rest when idle, status rings ===== */
+.top .img-container,.right .img-container{ position:relative; transition:opacity .3s ease, transform .3s ease }
+.right{ transition:opacity .3s ease }
+html.rails-fade .top .img-container, html.rails-fade .right{ opacity:0 }
+html.rails-asleep .top .img-container, html.rails-asleep .right{ display:none!important }
+html.rails-asleep .helectric{ position:relative }
+html.rails-asleep .helectric::after{ content:""; position:absolute; right:.1rem; top:.2rem; width:.55rem; height:.55rem; border-radius:50%; background:var(--ac,#9b1b3f); animation:rail-pulse 1.6s ease-in-out infinite }
+@keyframes rail-pulse{ 0%,100%{ transform:scale(1); opacity:1 } 50%{ transform:scale(1.5); opacity:.5 } }
+.img-container.st-ring::after{ content:""; position:absolute; inset:0; border-radius:50%; padding:3px; background:conic-gradient(#9b1b3f,#ff8a00,#9b1b3f); -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none }
+.img-container.st-ring.st-seen::after{ background:#b9b9b9 }
+.img-container.tool-tile::after{ display:none }
+html.rails-asleep .top{ justify-content:flex-start!important; padding-left:.6rem }
+html.rails-asleep .top::after{ content:"Tap hh to bring the rails back"; font-size:.75rem; color:var(--mut); margin-left:.7rem }
+
+.pf-banner{ position:relative }
+.pf-banner .nb-info{ color:var(--pw) }
+.pf-seg{ flex-wrap:wrap }

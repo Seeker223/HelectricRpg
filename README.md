@@ -212,3 +212,14 @@ mature.css now restyles the Helectric screens (Grid, Guilds, APE Lab, Gamicize p
 
 ## v33
 - Favicon set (favicon.ico, 32/48 PNG, apple-touch-icon), page title/description, Open Graph + Twitter link-preview tags with a 1200x630 og-image, manifest renamed Helectric Hender. For link previews to work on chat apps, change the og:image/twitter:image paths in index.html to your full https URL.
+
+## v34
+- railsx.js: rails rest after 6s without use (logo keeps a pulsing dot); tap the hh logo to bring them back, tap again to switch modes. Rail circles show a status ring (colour = unseen, grey = seen). Tap a circle with a status to open the status/reel viewer, otherwise the profile opens. About 1 in 4 people has no status in the demo. Tapping a name in the viewer opens that profile.
+- necro.js: renamed Deep Feed. Depth filter (fresh/cold), tag filter, 'How it works' sheet, owner-consent flow before a public reshare (demo answers simulated).
+
+## v35
+- Amplify (Incrementor) and Siphon (Decrementor) feeds expanded: third filter (Needs a boost / Heavy likes) and a How it works sheet.
+- Reels/status download: ⬇ button and 'Download with watermark' in the more menu save a PNG with the Helectric Hender logo and the creator's @username burned in.
+
+## v36
+- welcome.js/welcome.css: new welcome screen (neon Virtualverse skyline, hh! logo, 5 swipeable intro slides, Get Started opens Sign up, Log In opens Log in). Shows whenever there is no session.

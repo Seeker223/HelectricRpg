@@ -142,6 +142,8 @@
   let down = null;
   document.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; }, true);
   const toggle = () => {
+    if (A.railsAsleep && A.railsAsleep()) { A.wakeRails(); return; }
+    if (A.railsPoke) A.railsPoke();
     const next = MODES[(MODES.indexOf(A.railMode) + 1) % MODES.length];
     setMode(next, true);
     toast(next === 'tools' ? 'Tools mode: tap a circle to use it, press and hold to see what it does. Tap the logo for Powers.' : next === 'powers' ? '⚡ Powers mode: shortcuts to Goldlike, your power, DMG, contracts and more. Tap the logo to go back to people.' : 'Back to people');
